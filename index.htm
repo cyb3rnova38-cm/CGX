@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGX - Elite Web Development & UI/UX Design Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cgx-bg': '#000714',     // Primary Black/Deep Navy BG
+                        'cgx-card': '#0a1d4a',   // Dark Blue Card BG (Used for contrast/brightness)
+                        'cgx-accent': '#00dfff', // Electric Aqua/Cyan (Primary Accent)
+                        'cgx-secondary': '#ff45b8', // Neon Pink/Magenta (Secondary Accent)
+                        'cgx-text': '#eef2ff',   // Off-White/Light text
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(0, 223, 255, 0.6)',
+                        '3xl-dark': '0 35px 60px -15px rgba(0, 0, 0, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tw-colors-cgx-bg);
+            color: var(--tw-colors-cgx-text);
+            line-height: 1.6;
+        }
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--tw-colors-cgx-accent);
+            transition: width 0.1s;
+        }
+
+        /* Hero Glitch/Shine Effect */
+        .hero-title-gradient {
+            background-image: linear-gradient(90deg, var(--tw-colors-cgx-accent), var(--tw-colors-cgx-secondary), var(--tw-colors-cgx-accent));
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: -200% center; }
+        }
+
+        /* Section Reveal Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Preloader Spinner */
+        #preloader .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--tw-colors-cgx-accent);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mobile menu specific styles */
+        #mobileNav a {
+             transition: background-color 0.2s;
+        }
+            /* ... (Existing styles above) ... */
+
+        /* Added style for the Go to Cart button */
+        .go-to-cart-btn {
+            display: inline-block;
+            background-color: #3498db; /* A nice blue color */
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .go-to-cart-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* NEW: Styles for the WhatsApp link */
+        .whatsapp-link-text {
+            /* Setting the properties that were implied by the old classes */
+            font-size: 1.2rem; /* Similar to 'text-lg' */
+            font-weight: bold; /* Similar to 'font-semibold' */
+            color: #f0f4f8; /* Similar to 'text-white' */
+            
+            /* Explicitly adding the requested 'text decoration' */
+            text-decoration: underline; 
+            
+            /* Ensure the text displays correctly inside the link */
+            display: block; 
+            padding: 10px 0; /* Add some space around the text */
+        }
+
+        /* You might also want to add a hover effect for this new link */
+        a:hover .whatsapp-link-text {
+            color: #ffc107; /* Change text color on hover */
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <div id="preloader" class="fixed inset-0 bg-cgx-bg z-[9999] flex flex-col justify-center items-center transition-opacity duration-500">
+        <div class="spinner"></div>
+        <p class="mt-4 text-xl font-medium text-cgx-accent">CGX Initializing...</p>
+    </div>
+
+    <header id="mainHeader" class="sticky top-0 z-50 bg-cgx-bg/95 backdrop-blur-md shadow-3xl-dark transition-shadow duration-300">
+        <div class="page-container flex justify-between items-center py-4">
+            <a href="#home" class="text-3xl font-extrabold tracking-tighter hover:text-cgx-accent transition duration-200">
+                <span class="text-white">CG</span><span class="text-cgx-accent">X</span>
+            </a>
+
+            <nav id="desktop-nav" class="hidden md:flex space-x-8 items-center text-lg font-medium" aria-label="Main Navigation">
+                <a href="#services" class="nav-link relative py-1 text-cgx-text hover:text-cgx-accent transition duration-200" data-section="services">Services</a>
+                <a href="#stack" class="nav-link relative py-1 text-cgx-text hover:text-cgx-accent transition duration-200" data-section="stack">Stack</a>
+                <a href="#portfolio" class="nav-link relative py-1 text-cgx-text hover:text-cgx-accent transition duration-200" data-section="portfolio">Work</a>
+                <a href="#contact" class="nav-link relative py-1 text-cgx-text hover:text-cgx-accent transition duration-200" data-section="contact">Contact</a>
+                <a href="#contact" class="ml-4 px-6 py-2 bg-cgx-accent text-cgx-bg font-bold rounded-full hover:bg-white transition duration-300 shadow-glow hover:scale-105">
+                    Start Dialogue
+                </a>
+            </nav>
+
+            <button id="menuToggle" class="md:hidden text-cgx-accent text-2xl p-2 rounded-lg hover:bg-cgx-card transition duration-200" aria-label="Toggle Navigation" aria-expanded="false">
+                <i class="fas fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <div id="mobileNav" class="md:hidden fixed top-[68px] left-0 w-full bg-cgx-card shadow-lg transform -translate-y-full transition-transform duration-300 ease-in-out opacity-0 pointer-events-none">
+            <nav class="flex flex-col text-xl font-medium p-4 border-t border-gray-800" aria-label="Mobile Navigation">
+                <a href="#services" class="p-4 text-cgx-text hover:bg-cgx-bg border-b border-gray-800">Services</a>
+                <a href="#stack" class="p-4 text-cgx-text hover:bg-cgx-bg border-b border-gray-800">Tech Stack</a>
+                <a href="#portfolio" class="p-4 text-cgx-text hover:bg-cgx-bg border-b border-gray-800">Work</a>
+                <a href="#contact" class="p-4 text-cgx-accent hover:bg-cgx-bg">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative overflow-hidden pt-32 pb-24 md:pt-48 md:pb-32 min-h-screen flex items-center bg-cgx-bg">
+            <div class="page-container relative z-10 text-center reveal-item">
+                <p class="text-cgx-accent text-xl font-semibold mb-4 tracking-widest uppercase">Full-Stack Web Development & Design</p>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+                    Crafting High-Impact <br class="hidden lg:block">
+                    <span class="bg-clip-text text-transparent hero-title-gradient">Web Experiences</span>
+                </h1>
+                <p class="text-xl max-w-4xl mx-auto mb-12 text-gray-400">
+                    We specialize in delivering lightning-fast, pixel-perfect digital solutions from responsive **UI/UX design** to **scalable backend infrastructure**.
+                </p>
+                <a href="#contact" class="inline-block px-10 py-4 bg-cgx-accent text-cgx-bg text-xl font-extrabold rounded-full transition duration-300 hover:bg-white shadow-glow hover:scale-105">
+                    Start Dialogue <i class="fas fa-arrow-right ml-3"></i>
+                </a>
+            </div>
+            <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-radial-gradient"></div>
+            </div>
+            <style>
+                .bg-radial-gradient {
+                    background: radial-gradient(circle at center, #0a1d4a 0%, transparent 70%);
+                }
+            </style>
+        </section>
+
+        <section id="services" class="py-24 md:py-32 bg-cgx-bg">
+            <div class="page-container text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 reveal-item">Core Web & Design Services</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-16 reveal-item">
+                    Our modular approach covers every touchpoint, from low-level architecture to high-fidelity interfaces.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-10 reveal-item">
+                    <article class="p-8 rounded-2xl bg-cgx-card shadow-3xl-dark border-t-4 border-cgx-accent transform hover:-translate-y-2 transition duration-500 group">
+                        <i class="fas fa-code text-5xl text-cgx-accent mb-4 group-hover:shadow-glow transition duration-300"></i>
+                        <h3 class="text-2xl font-bold text-white mb-3">High-Performance Development</h3>
+                        <p class="text-gray-400">Building scalable web applications and APIs using modern frameworks (React, Next.js, Vue) optimized for speed and SEO.</p>
+                    </article>
+
+                    <article class="p-8 rounded-2xl bg-cgx-card shadow-3xl-dark border-t-4 border-cgx-accent transform hover:-translate-y-2 transition duration-500 group">
+                        <i class="fas fa-drafting-compass text-5xl text-cgx-accent mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-3">UI/UX & Interface Design</h3>
+                        <p class="text-gray-400">Full cycle wireframing, prototyping, user testing, and creation of responsive, conversion-focused design systems.</p>
+                    </article>
+
+                    <article class="p-8 rounded-2xl bg-cgx-card shadow-3xl-dark border-t-4 border-cgx-accent transform hover:-translate-y-2 transition duration-500 group">
+                        <i class="fas fa-rocket text-5xl text-cgx-accent mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-3">Performance Optimization</h3>
+                        <p class="text-gray-400">Auditing and optimizing site speed, accessibility ($$WAG), and infrastructure to achieve top Core Web Vitals scores.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+
+        <section id="stack" class="py-24 md:py-32 bg-cgx-bg">
+            <div class="page-container text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 reveal-item">Future-Proof Tech Stack</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-16 reveal-item">
+                    We select technologies based on performance, long-term support, and market relevance, guaranteeing quality.
+                </p>
+
+                <div class="grid lg:grid-cols-3 gap-12 text-left">
+                    <div class="reveal-item p-6 bg-cgx-card rounded-xl shadow-3xl-dark border-l-4 border-cgx-secondary">
+                        <h3 class="text-3xl font-bold mb-4 text-cgx-secondary">Frontend & UI <i class="fas fa-layer-group ml-2"></i></h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center"><i class="fab fa-react text-cgx-accent mr-3"></i> **React/Next.js:** Server-Side Rendering (SSR) for speed.</li>
+                            <li class="flex items-center"><i class="fab fa-vuejs text-cgx-accent mr-3"></i> **Vue.js/Nuxt:** High-performance SPAs.</li>
+                            <li class="flex items-center"><i class="fas fa-cube text-cgx-accent mr-3"></i> **Tailwind CSS/Figma:** Utility-first styling and design systems.</li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal-item p-6 bg-cgx-card rounded-xl shadow-3xl-dark border-l-4 border-cgx-secondary">
+                        <h3 class="text-3xl font-bold mb-4 text-cgx-secondary">Backend & Data <i class="fas fa-database ml-2"></i></h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center"><i class="fab fa-node-js text-cgx-accent mr-3"></i> **Node.js/Express:** Fast, asynchronous APIs.</li>
+                            <li class="flex items-center"><i class="fab fa-python text-cgx-accent mr-3"></i> **Python/Django:** Robust CMS and backend infrastructure.</li>
+                            <li class="flex items-center"><i class="fas fa-fire text-cgx-accent mr-3"></i> **Firebase/Firestore:** Real-time data and NoSQL flexibility.</li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal-item p-6 bg-cgx-card rounded-xl shadow-3xl-dark border-l-4 border-cgx-secondary">
+                        <h3 class="text-3xl font-bold mb-4 text-cgx-secondary">DevOps & Hosting <i class="fas fa-server ml-2"></i></h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center"><i class="fab fa-aws text-cgx-accent mr-3"></i> **AWS/GCP:** Serverless, Kubernetes, and managed services.</li>
+                            <li class="flex items-center"><i class="fab fa-git-alt text-cgx-accent mr-3"></i> **CI/CD:** Automated testing and deployment (Vercel, Netlify, Cloudflare).</li>
+                            <li class="flex items-center"><i class="fas fa-cloud text-cgx-accent mr-3"></i> **Edge/CDN:** Global content delivery for maximum speed.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="py-24 md:py-32 bg-cgx-card">
+            <div class="page-container">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 text-center reveal-item">Featured Case Studies</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-16 text-center reveal-item">
+                    See the tangible results achieved when code excellence meets design mastery.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <article class="reveal-item bg-cgx-bg rounded-xl overflow-hidden shadow-3xl-dark hover:shadow-glow transition duration-500 group cursor-pointer border border-cgx-accent/50">
+                        <img src="https://placehold.co/1200x600/000714/00DFFF?text=Subscription+SaaS+Platform+UI" alt="Atlas Analytics Dashboard" loading="lazy" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.03] opacity-80 group-hover:opacity-100">
+                        <div class="p-6">
+                            <h3 class="text-3xl font-bold text-cgx-accent mb-2">Subscription SaaS Platform UI</h3>
+                            <p class="text-gray-400 mb-4">Developed a modern, responsive user dashboard for a B2B SaaS product, increasing user session time by 40% through better UX.</p>
+                            <span class="inline-block text-sm font-semibold border border-cgx-secondary text-cgx-secondary rounded-full px-4 py-1">React | Styled Components | Node API</span>
+                        </div>
+                    </article>
+
+                    <article class="reveal-item bg-cgx-bg rounded-xl overflow-hidden shadow-3xl-dark hover:shadow-glow transition duration-500 group cursor-pointer border border-cgx-accent/50">
+                        <img src="https://placehold.co/1200x600/000714/FF45B8?text=Vortex+E-commerce+Redesign" alt="Vortex E-commerce Redesign" loading="lazy" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.03] opacity-80 group-hover:opacity-100">
+                        <div class="p-6">
+                            <h3 class="text-3xl font-bold text-cgx-accent mb-2">High-Conversion E-commerce</h3>
+                            <p class="text-gray-400 mb-4">Complete redesign and re-platforming of a major online retailer, resulting in a **35% increase in mobile conversion rates**.</p>
+                            <span class="inline-block text-sm font-semibold border border-cgx-secondary text-cgx-secondary rounded-full px-4 py-1">Next.js | Figma | headless-CMS</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="py-24 md:py-32 bg-cgx-bg border-t border-cgx-accent/20">
+            <div class="page-container">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 text-center reveal-item">Ready for Elite Web Development?</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-16 text-center reveal-item">
+                    Schedule a 15-minute introductory call. Let's discuss your project's web goals, design scope, and technical roadmap.
+                </p>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div class="p-8 md:p-10 bg-cgx-card rounded-2xl shadow-3xl-dark border border-cgx-accent/40 reveal-item">
+                        <h3 class="text-3xl font-bold text-cgx-accent mb-6">Our Global Hub (Connect) <i class="fas fa-map-marker-alt ml-2"></i></h3>
+                        <p class="text-gray-300 mb-8">While we operate fully remotely with global talent, our main strategic and design office is located here.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-building text-2xl text-cgx-secondary mr-4 mt-1"></i>
+                                <div>
+                                    <p class="text-lg font-semibold text-white">Main Office Address</p>
+                                    <p class="text-gray-400">CGX Digital Xperience</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-2xl text-cgx-secondary mr-4 mt-1"></i>
+                                <div>
+                                    <p class="text-lg font-semibold text-white">Digital Mailbox</p>
+                                    <p class="text-cgx-accent hover:text-white transition duration-200"><a href="mailto:cyb3rnova38@gmail.com">cyb3rnova38@gmail.com</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-2xl text-cgx-secondary mr-4 mt-1"></i>
+                                <div>
+                                    <p class="text-lg font-semibold text-white">Direct Line</p>
+                                    <p class="text-gray-400">(+234) 7050319910</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-whatsapp text-2xl text-cgx-secondary mr-4 mt-1"></i>
+                                <div>
+                                    <a href="https://chat.whatsapp.com/IpWQYPpEA9qJkG99BBOY2w?mode=ac_t" aria-label="join us on whatsapp">
+                                        <span class="whatsapp-link-text">Official CGX GROUP</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="contactForm" class="p-8 md:p-10 bg-cgx-card rounded-2xl shadow-3xl-dark space-y-6 border border-cgx-accent/40 reveal-item" action="process_form.php" method="POST">
+                        <h3 class="text-3xl font-bold text-white mb-6">Start Your Project Today</h3>
+                        <input type="text" name="name" placeholder="Your Name" required class="w-full p-4 bg-cgx-bg border border-gray-700 rounded-lg focus:ring-2 focus:ring-cgx-accent transition duration-200 text-cgx-text placeholder-gray-500">
+                        <input type="email" name="email" placeholder="Work Email" required class="w-full p-4 bg-cgx-bg border border-gray-700 rounded-lg focus:ring-2 focus:ring-cgx-accent transition duration-200 text-cgx-text placeholder-gray-500">
+                        <textarea name="message" placeholder="Tell us about your project: website type, key features, design needs..." rows="5" required class="w-full p-4 bg-cgx-bg border border-gray-700 rounded-lg focus:ring-2 focus:ring-cgx-accent transition duration-200 text-cgx-text placeholder-gray-500"></textarea>
+                        
+                        <button type="submit" id="submitBtn" class="w-full px-8 py-4 bg-cgx-accent text-cgx-bg text-xl font-extrabold rounded-lg hover:bg-white transition duration-300 shadow-glow transform hover:scale-[1.01]">
+                            Submit Project Brief <i class="fas fa-comment-dots ml-2"></i>
+                        </button>
+                        
+                        <div id="formStatus" class="p-4 rounded-lg text-lg hidden text-left" role="alert"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-cgx-bg py-10 border-t border-cgx-accent/20">
+        <div class="page-container flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <p class="text-lg font-bold text-cgx-accent mb-2">CGX</p>
+                <p>&copy; 2025 Coding & Graphics Xperts. Engineered for Web Performance.</p>
+            </div>
+
+            <div class="flex space-x-4 text-xl">
+                <a href="https://www.instagram.com/codingandgraphicsxperts/" aria-label="Follow us on instagram" class="text-gray-400 hover:text-cgx-accent transition duration-200"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Follow us on X (Twitter)" class="text-gray-400 hover:text-cgx-accent transition duration-200"><i class="fab fa-X"></i></a>
+                <a href=" https://chat.whatsapp.com/IpWQYPpEA9qJkG99BBOY2w?mode=ac_t " aria-label="join us on whatsapp" class="text-gray-400 hover:text-cgx-accent transition duration-200"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const preloader = document.getElementById('preloader');
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileNav = document.getElementById('mobileNav');
+            const menuIcon = document.getElementById('menuIcon');
+            const progressBar = document.getElementById('progressBar');
+            const navLinks = document.querySelectorAll('#desktop-nav .nav-link');
+            const sections = document.querySelectorAll('main section');
+            // Form variables are still declared but the submission logic below is removed
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formStatus = document.getElementById('formStatus');
+
+            // ----------------------------------------------------
+            // 1. Preloader Management & Hiding
+            // ----------------------------------------------------
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.style.display = 'none', 500);
+                }, 100);
+            });
+
+            // ----------------------------------------------------
+            // 2. Mobile Menu Toggle
+            // ----------------------------------------------------
+            const toggleMenu = (close = false) => {
+                const isOpen = mobileNav.classList.contains('translate-y-0');
+                
+                if (isOpen || close) {
+                    mobileNav.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    mobileNav.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    mobileNav.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    mobileNav.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    menuToggle.setAttribute('aria-expanded', 'true');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                }
+            };
+            
+            menuToggle.addEventListener('click', () => toggleMenu());
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => toggleMenu(true));
+            });
+
+            // ----------------------------------------------------
+            // 3. Scroll Tracking (Progress Bar & Active Link)
+            // ----------------------------------------------------
+            const updateScroll = () => {
+                const scrollPx = document.documentElement.scrollTop;
+                const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                
+                // Progress Bar Logic
+                const scrollPercentage = (scrollPx / totalHeight) * 100;
+                progressBar.style.width = scrollPercentage + '%';
+                
+                // Active Link Logic (Offset accounts for sticky header height)
+                const offset = 80; 
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPx >= sectionTop - offset && scrollPx < sectionTop + sectionHeight - offset) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.section === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', updateScroll);
+            updateScroll(); 
+            
+            // ----------------------------------------------------
+            // 4. Section Reveal on Scroll (Intersection Observer)
+            // ----------------------------------------------------
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 }); // Trigger when 10% of element is visible
+
+            document.querySelectorAll('.reveal-item').forEach(item => {
+                revealObserver.observe(item);
+            });
+
+            // ----------------------------------------------------
+            // 5. Counting Animation for Stats Section
+            // ----------------------------------------------------
+            const startCounter = (target, start = 0, duration = 2000) => {
+                const countElement = target;
+                // This line safely parses the number from data-target
+                const end = parseInt(countElement.dataset.target); 
+                let startTime;
+
+                const step = (timestamp) => {
+                    if (!startTime) startTime = timestamp;
+                    const progress = timestamp - startTime;
+                    const percentage = Math.min(progress / duration, 1);
+                    const current = Math.floor(percentage * (end - start) + start);
+                    
+                    let displayValue = current.toString();
+
+                    // Add '%' for the percentage elements (Client Retention is 98, Speedup is 38)
+                    // This logic ensures the '%' is added back after the count is complete.
+                    if (countElement.dataset.target === '98' || countElement.dataset.target === '38') {
+                         displayValue += '%';
+                    }
+                    
+                    countElement.textContent = displayValue;
+                    
+                    if (percentage < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            const statsSection = document.getElementById('stats');
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.querySelectorAll('.stat-number').forEach(startCounter);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 }); 
+            counterObserver.observe(statsSection);
+
+            // ----------------------------------------------------
+            // 6. Form Submission Status Display (After PHP Redirect)
+            // ----------------------------------------------------
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
+
+            if (status) {
+                // Ensure formStatus div exists and is visible
+                if (formStatus) {
+                    formStatus.style.display = 'block';
+                }
+                
+                if (status === 'success') {
+                    formStatus.className = 'p-4 rounded-lg text-lg text-left text-cgx-accent bg-green-900/40 border-l-4 border-cgx-accent';
+                    formStatus.innerHTML = '<i class="fas fa-check-circle mr-2"></i> **Dialogue Initiated!** A strategist will connect with you within one business day.';
+                } else if (status === 'error') {
+                    formStatus.className = 'p-4 rounded-lg text-lg text-left text-cgx-secondary bg-red-900/40 border-l-4 border-cgx-secondary';
+                    formStatus.innerHTML = '<i class="fas fa-times-circle mr-2"></i> **Transmission Error!** Please check your input or try emailing us directly.';
+                }
+                
+                // Clear the status from the URL after displaying the message
+                history.replaceState(null, '', window.location.pathname + window.location.hash);
+
+                // Clear message after 10 seconds
+                setTimeout(() => {
+                    if (formStatus) {
+                         formStatus.style.display = 'none';
+                    }
+                }, 10000);
+            }
+        });
+    </script>
+
+</body>
+</html>
